@@ -26,8 +26,7 @@ class IndexNowTests(unittest.TestCase):
         paths = [
             "index.html", "qen/index.html", "framework.html", "academia/index.html",
             "resources/index.html", "resources/research-notes/index.html",
-            "case-studies/index.html", "international-watch/index.html",
-            "international-watch/frontier-ai-governance-demis-hassabis/index.html",
+            "case-studies/index.html",
             "manifesto-verita-verificabile/index.html",
         ]
         mapped, fallback = indexnow.map_files(paths, ROOT, self.urls)
@@ -35,6 +34,52 @@ class IndexNowTests(unittest.TestCase):
         self.assertEqual(len(mapped), len(paths))
         self.assertIn("https://cognitivelogic.it/", mapped)
         self.assertIn("https://cognitivelogic.it/manifesto-verita-verificabile/", mapped)
+
+    def test_migrated_editorial_pages_are_excluded(self):
+        paths = [
+            'brief/index.html',
+            'brief/ai-data-center-boom-evidence/index.html',
+            'brief/dal-dato-alla-decisione/index.html',
+            'brief/manifesto-del-linguaggio/index.html',
+            'brief/numero-zero/index.html',
+            'international-watch/index.html',
+            'international-watch/agente-ia-data-breach-aepd/index.html',
+            'international-watch/agentic-coding-trends-anthropic/index.html',
+            'international-watch/agricoltura-circolare-istat-53-7-claim-verificabile/index.html',
+            'international-watch/ai-act-en-18286-sistema-evidenze/index.html',
+            'international-watch/ai-decision-rights-verifiable-evidence/index.html',
+            'international-watch/audit-volontario-frontier-ai-white-house-accord/index.html',
+            'international-watch/bolkestein-spiagge-corte-ue-gare/index.html',
+            'international-watch/caio-cto-responsabilita-governance-ai/index.html',
+            'international-watch/california-ai-kill-switch-verifiable-governance/index.html',
+            'international-watch/california-ai-kill-switch-verifiable-governance/en/index.html',
+            'international-watch/concessioni-balneari-2027-prima-del-bando/index.html',
+            'international-watch/concessioni-balneari-anci-standard-evidenze/index.html',
+            'international-watch/concessioni-balneari-consiglio-stato-6539-2026/index.html',
+            'international-watch/data-center-ai-europa-energia-territorio-sovranita/index.html',
+            'international-watch/data-center-italia-rete-elettrica-capacita-reale/index.html',
+            'international-watch/distributed-ai-agent-incidents-governance/index.html',
+            'international-watch/eu-ai-act-article-50-transparency-guidelines/index.html',
+            'international-watch/europe-ai-readiness-observatory-2026/index.html',
+            'international-watch/frontier-ai-governance-demis-hassabis/index.html',
+            'international-watch/hormuz-aperto-cosa-sappiamo/index.html',
+            'international-watch/hti-5-health-ai-evidence/index.html',
+            'international-watch/ico-foundation-model-salvaguardie-evidenze/index.html',
+            'international-watch/indennizzo-concessionario-uscente-perizia-asseverata/index.html',
+            'international-watch/iw-001-iran-stretto-hormuz/index.html',
+            'international-watch/iw-002-data-center-ai-europa/index.html',
+            'international-watch/iw-003-bolkestein-concessioni-balneari/index.html',
+            'international-watch/nist-agent-identity-mandato-evidenze/index.html',
+            'international-watch/openai-disclosure-disallineamento-governance/index.html',
+            'international-watch/rimini-27-concessioni-38-domande/index.html',
+            'international-watch/uk-ai-safety-autonomia-evidenze/index.html',
+            'resources/documents/bolkestein-egea-benchmark/index.html',
+            'resources/documents/concessioni-balneari-criteri-agcm/index.html',
+            'resources/documents/osservatorio-bolkestein/index.html',
+        ]
+        mapped, fallback = indexnow.map_files(paths, ROOT, self.urls)
+        self.assertEqual(mapped, [])
+        self.assertFalse(fallback)
 
     def test_retired_coste360_pages_are_excluded(self):
         paths = [

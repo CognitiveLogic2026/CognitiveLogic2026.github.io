@@ -46,8 +46,7 @@ do
     updated=$((updated + 1))
 done < "$MANIFEST"
 
-mkdir -p "$PUBLIC_ROOT/international-watch"
-rsync -a --delete --exclude='*.bak*' international-watch/ "$PUBLIC_ROOT/international-watch/"
+# International Watch migrated to vegabol.it.
 
 while IFS= read -r rel
 do
