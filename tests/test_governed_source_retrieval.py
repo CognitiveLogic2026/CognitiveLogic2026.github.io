@@ -19,9 +19,9 @@ COPILOT = ROOT / "copilot.html"
 
 EXPECTED = {
     "DFV-002": "https://cognitivelogic.it/manifesto-verita-verificabile/",
-    "OBS-BOLK-001": "https://cognitivelogic.it/resources/documents/osservatorio-bolkestein/",
-    "AGCM-AS1930-NOTE-001": "https://cognitivelogic.it/resources/documents/concessioni-balneari-criteri-agcm/",
-    "BEN-EGEA-QEN-001": "https://cognitivelogic.it/resources/documents/bolkestein-egea-benchmark/",
+    "OBS-BOLK-001": "https://vegabol.it/bolkestein/osservatorio-bolkestein/",
+    "AGCM-AS1930-NOTE-001": "https://vegabol.it/bolkestein/concessioni-balneari-criteri-agcm/",
+    "BEN-EGEA-QEN-001": "https://vegabol.it/bolkestein/bolkestein-egea-benchmark/",
     "CS-010": "https://cognitivelogic.it/resources/documents/cs-010-coastal-governance-intelligence/",
 }
 
@@ -844,7 +844,7 @@ ARCHIVED_SOURCE_IDS = {
 
 def test_archived_sources_preserve_integrity_but_are_not_indexed():
     registry = load_registry()
-    assert registry["registry_version"] == "2.1.0"
+    assert registry["registry_version"] == "2.1.1"
 
     records = {
         source["source_id"]: source

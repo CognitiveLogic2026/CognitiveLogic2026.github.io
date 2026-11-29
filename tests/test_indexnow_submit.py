@@ -22,10 +22,19 @@ class IndexNowTests(unittest.TestCase):
         self.assertRegex(indexnow.KEY, re.compile(r"^[A-Za-z0-9-]{8,128}$"))
         self.assertEqual((ROOT / f"{indexnow.KEY}.txt").read_text(), indexnow.KEY + "\n")
 
+    def test_strategic_sitemap_excluded_page(self):
+        mapped, fallback = indexnow.map_files(
+            ["resources/research-notes/index.html"],
+            ROOT,
+            self.urls,
+        )
+        self.assertFalse(fallback)
+        self.assertEqual(len(mapped), 0)
+
     def test_current_file_mappings(self):
         paths = [
             "index.html", "qen/index.html", "framework.html", "academia/index.html",
-            "resources/index.html", "resources/research-notes/index.html",
+            "resources/index.html",
             "case-studies/index.html",
             "manifesto-verita-verificabile/index.html",
         ]

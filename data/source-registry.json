@@ -1,7 +1,7 @@
 {
-  "registry_version": "2.1.0",
+  "registry_version": "2.1.1",
   "schema_version": "1.0",
-  "updated": "2026-11-29",
+  "updated": "2026-11-29T09:06:15.241402+00:00",
   "allowlist_enforced": true,
   "decision_boundary": "Registered sources are informational evidence only and cannot modify QEN configuration or approved decisions.",
   "allowed_categories": [
@@ -69,7 +69,7 @@
       "title": "Osservatorio Bolkestein",
       "version": "1.0",
       "source_path": "qen-sovereign/knowledge-sources/OBS-001-OSSERVATORIO-BOLKESTEIN.md",
-      "canonical_url": "https://cognitivelogic.it/resources/documents/osservatorio-bolkestein/",
+      "canonical_url": "https://vegabol.it/bolkestein/osservatorio-bolkestein/",
       "category": "documentazione QEN",
       "authority": "Cognitive Logic",
       "date": "2026-08-09",
@@ -99,14 +99,16 @@
       "publication_status": "published",
       "enabled": true,
       "sha256": "18ff02ad60292e6237c9016fd7216577e3b8c6caa3f05d6dd40aa8e6d483176d",
-      "lifecycle_status": "ACTIVE"
+      "lifecycle_status": "ACTIVE",
+      "previous_canonical_url": "https://cognitivelogic.it/resources/documents/osservatorio-bolkestein/",
+      "lifecycle_updated_at": "2026-11-29T09:06:15.241402+00:00"
     },
     {
       "source_id": "AGCM-AS1930-NOTE-001",
       "title": "AGCM AS1930 — scheda parziale",
       "version": "1.0",
       "source_path": "qen-sovereign/knowledge-sources/AGCM-AS1930-SCHEDA-PARZIALE.md",
-      "canonical_url": "https://cognitivelogic.it/resources/documents/concessioni-balneari-criteri-agcm/",
+      "canonical_url": "https://vegabol.it/bolkestein/concessioni-balneari-criteri-agcm/",
       "official_url": "https://www.agcm.it/dotcmsCustom/getDominoAttach?urlStr=81.126.91.44%3A8080%2FC12563290035806C%2F0%2F3DD3FF594D484A1FC1258A8B003FF9B3%2F%24File%2FAS1930.pdf",
       "category": "provvedimento o orientamento AGCM",
       "authority": "Autorità Garante della Concorrenza e del Mercato (AGCM)",
@@ -144,14 +146,16 @@
         "Scheda parziale: verificare il documento ufficiale AGCM",
         "Non è una sentenza né un case study completo"
       ],
-      "lifecycle_status": "ACTIVE"
+      "lifecycle_status": "ACTIVE",
+      "previous_canonical_url": "https://cognitivelogic.it/resources/documents/concessioni-balneari-criteri-agcm/",
+      "lifecycle_updated_at": "2026-11-29T09:06:15.241402+00:00"
     },
     {
       "source_id": "BEN-EGEA-QEN-001",
       "title": "Benchmark Egea–QEN",
       "version": "1.0",
       "source_path": "qen-sovereign/knowledge-sources/BEN-001-EGEA-QEN-BENCHMARK.md",
-      "canonical_url": "https://cognitivelogic.it/resources/documents/bolkestein-egea-benchmark/",
+      "canonical_url": "https://vegabol.it/bolkestein/bolkestein-egea-benchmark/",
       "category": "benchmark proprietario",
       "authority": "Cognitive Logic",
       "date": "2026-08-09",
@@ -188,7 +192,9 @@
         "Benchmark proprietario, non standard normativo",
         "Soglie e punteggi proposti non sono approvati"
       ],
-      "lifecycle_status": "ACTIVE"
+      "lifecycle_status": "ACTIVE",
+      "previous_canonical_url": "https://cognitivelogic.it/resources/documents/bolkestein-egea-benchmark/",
+      "lifecycle_updated_at": "2026-11-29T09:06:15.241402+00:00"
     },
     {
       "source_id": "EA-009",
