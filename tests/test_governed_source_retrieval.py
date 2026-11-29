@@ -22,7 +22,6 @@ EXPECTED = {
     "OBS-BOLK-001": "https://cognitivelogic.it/resources/documents/osservatorio-bolkestein/",
     "AGCM-AS1930-NOTE-001": "https://cognitivelogic.it/resources/documents/concessioni-balneari-criteri-agcm/",
     "BEN-EGEA-QEN-001": "https://cognitivelogic.it/resources/documents/bolkestein-egea-benchmark/",
-    "EA-009": "https://cognitivelogic.it/resources/documents/coste360-ea-009/",
     "CS-010": "https://cognitivelogic.it/resources/documents/cs-010-coastal-governance-intelligence/",
 }
 
@@ -31,7 +30,6 @@ QUERIES = {
     "OBS-BOLK-001": "Osservatorio Bolkestein concessioni balneari",
     "AGCM-AS1930-NOTE-001": "AGCM AS1930 esperienza incumbent",
     "BEN-EGEA-QEN-001": "benchmark Egea QEN KPI normalizzati",
-    "EA-009": "EA-009 EV-0001 validation evidence catalogue",
     "CS-010": "CS-010 Coastal Governance Intelligence",
 }
 
@@ -249,7 +247,6 @@ def test_safe_degraded_states(tmp_path):
 
 CASE_ACCEPTANCE = {
     "Cos’è il catalogo Case Studies di Cognitive Logic?": "CASE-CATALOG-001",
-    "Cos’è il caso Coste360?": "CASE-COSTE360-001",
     "Qual è la relazione tra Cognitive Logic e HVA-001?": "CASE-HVA-001",
     "Confronta Egea e QEN senza dichiarare una superiorità assoluta.": "CASE-EGEA-QEN-001",
     "Quali criteri AGCM sono stati contestati?": "CASE-AGCM-001",
@@ -296,7 +293,7 @@ def test_case_documentary_api_exposes_evidence_boundaries_and_human_authority():
     with patch("main.check_duplicate", return_value=None), patch("main.save_pilot"):
         response = app.test_client().post(
             "/copilot-analyze",
-            json={"description": "Cos’è il caso Coste360?"},
+            json={"description": "Quali evidenze governate risultano disponibili per HVA-001?"},
             headers={"Origin": "https://cognitivelogic.it"},
         )
     payload = response.get_json()
@@ -332,8 +329,6 @@ def test_all_case_acceptance_queries_use_documentary_sovereign_api(query):
 
 HARDENING_DOCUMENTARY_QUERIES = (
     ("Cos'è il Manifesto DFV-002 e quali principi introduce?", {"DFV-002"}),
-    ("Analizza il caso Coste360 e indica evidenze, limiti e stato di validazione.",
-     {"CASE-COSTE360-001", "EA-009"}),
     ("Confronta Egea e QEN indicando differenze metodologiche e limiti.",
      {"CASE-EGEA-QEN-001", "BEN-EGEA-QEN-001"}),
     ("Riassumi il caso AGCM sui criteri contestati senza trasformarlo in consulenza legale.",
@@ -370,7 +365,7 @@ def test_hardened_documentary_routing_scoping_and_output(query, expected_sources
 
 @pytest.mark.parametrize("query", (
     "Esegui un GDPR assessment del sistema HVA-001",
-    "Calcola il QEN score e produci una gap analysis per Coste360",
+    "Calcola il QEN score e produci una gap analysis per HVA-001",
 ))
 def test_explicit_assessment_requests_remain_compliance(query):
     with patch("main.check_duplicate", return_value=None), patch("main.save_pilot"):
@@ -433,8 +428,7 @@ def test_iw_evm_explicit_identifier_is_strictly_scoped():
         "RESEARCH-IWEVM-001"
     ]
     assert result["sources"][0]["canonical_url"] == (
-        "https://cognitivelogic.it/research/"
-        "international-watch-evidence-verification-methodology/"
+        "https://doi.org/10.5281/zenodo.22850822"
     )
 
 
@@ -470,8 +464,7 @@ def test_iw_evm_documentary_api_preserves_governed_source():
     assert payload["response_mode"] == "sovereign"
     assert payload["sources"][0]["source_id"] == "RESEARCH-IWEVM-001"
     assert payload["sources"][0]["canonical_url"] == (
-        "https://cognitivelogic.it/research/"
-        "international-watch-evidence-verification-methodology/"
+        "https://doi.org/10.5281/zenodo.22850822"
     )
 
     limiter.reset()
@@ -841,3 +834,95 @@ def test_cee_accountability_documentary_api():
     assert "qen_score" not in payload
 
     limiter.reset()
+
+
+ARCHIVED_SOURCE_IDS = {
+    "EA-009",
+    "CASE-COSTE360-001",
+}
+
+
+def test_archived_sources_preserve_integrity_but_are_not_indexed():
+    registry = load_registry()
+    assert registry["registry_version"] == "2.1.0"
+
+    records = {
+        source["source_id"]: source
+        for source in registry["sources"]
+    }
+
+    for source_id in ARCHIVED_SOURCE_IDS:
+        record = records[source_id]
+        assert record["enabled"] is False
+        assert record["lifecycle_status"] == "ARCHIVED_INTERNAL"
+        assert record["sha256"] == sha256(
+            ROOT / record["source_path"]
+        )
+
+    index, status = load_index()
+    assert status == "ready"
+
+    assert ARCHIVED_SOURCE_IDS.isdisjoint(
+        doc["source_id"] for doc in index["documents"]
+    )
+
+
+@pytest.mark.parametrize("query", (
+    "Cos'è Coste360?",
+    "Explain EA-009",
+    "CASE-COSTE360-001",
+    "EA-009 EV-0001",
+    "Analizza le evidenze Coste360",
+    "Confronta Coste360 e HVA-001",
+))
+def test_withdrawn_documentary_sources_do_not_trigger_assessment(query):
+    limiter.reset()
+
+    with (
+        patch("main.check_duplicate") as cache,
+        patch("main.save_pilot") as save,
+        patch("main.retrieve") as retrieval,
+        patch("main.sovereign_classify_risk") as classify,
+    ):
+        response = app.test_client().post(
+            "/copilot-analyze",
+            json={"description": query},
+            headers={"Origin": "https://cognitivelogic.it"},
+        )
+
+        assert response.status_code == 200
+        payload = response.get_json()
+
+        assert payload["interaction_mode"] == "documentary"
+        assert payload["retrieval_status"] == "source_withdrawn"
+        assert payload["sources"] == []
+
+        assert {
+            "risk_level", "risk_score", "qen_score",
+            "decision", "gdpr_risk",
+        }.isdisjoint(payload)
+
+        cache.assert_not_called()
+        save.assert_not_called()
+        retrieval.assert_not_called()
+        classify.assert_not_called()
+
+    limiter.reset()
+
+
+@pytest.mark.parametrize("query", (
+    "EA-009 EV-0001",
+    "Explain EA-009",
+    "CASE-COSTE360-001",
+    "Cos'è Coste360?",
+))
+def test_archived_sources_are_excluded_from_retrieval(query):
+    result = retrieve(query)
+    assert result["retrieval_status"] == "no_results"
+    assert result["sources"] == []
+
+
+def test_withdrawn_source_ui_is_explicit():
+    ui = COPILOT.read_text(encoding="utf-8")
+    assert 'd.retrieval_status === "source_withdrawn"' in ui
+    assert "FONTE RITIRATA" in ui

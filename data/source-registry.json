@@ -1,7 +1,7 @@
 {
-  "registry_version": "2.0.0",
+  "registry_version": "2.1.0",
   "schema_version": "1.0",
-  "updated": "2026-08-13",
+  "updated": "2026-11-29",
   "allowlist_enforced": true,
   "decision_boundary": "Registered sources are informational evidence only and cannot modify QEN configuration or approved decisions.",
   "allowed_categories": [
@@ -61,7 +61,8 @@
       "warnings": [
         "Documento culturale fondativo, non specifica tecnica né certificazione della verità",
         "DFV-001 resta il documento originario e fondamento storico"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "OBS-BOLK-001",
@@ -97,7 +98,8 @@
       ],
       "publication_status": "published",
       "enabled": true,
-      "sha256": "18ff02ad60292e6237c9016fd7216577e3b8c6caa3f05d6dd40aa8e6d483176d"
+      "sha256": "18ff02ad60292e6237c9016fd7216577e3b8c6caa3f05d6dd40aa8e6d483176d",
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "AGCM-AS1930-NOTE-001",
@@ -141,7 +143,8 @@
       "warnings": [
         "Scheda parziale: verificare il documento ufficiale AGCM",
         "Non è una sentenza né un case study completo"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "BEN-EGEA-QEN-001",
@@ -184,7 +187,8 @@
       "warnings": [
         "Benchmark proprietario, non standard normativo",
         "Soglie e punteggi proposti non sono approvati"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "EA-009",
@@ -218,9 +222,11 @@
         "modify_qen_decisions",
         "certify_external_platform"
       ],
-      "publication_status": "published",
-      "enabled": true,
-      "sha256": "ecac42c62893b3b3e40ddcfc849d505b6d169d14991e7ba2f7d4f2ecda785b02"
+      "publication_status": "withdrawn",
+      "enabled": false,
+      "sha256": "ecac42c62893b3b3e40ddcfc849d505b6d169d14991e7ba2f7d4f2ecda785b02",
+      "lifecycle_status": "ARCHIVED_INTERNAL",
+      "lifecycle_updated_at": "2026-11-29T08:39:20.432195+00:00"
     },
     {
       "source_id": "CS-010",
@@ -257,7 +263,8 @@
       ],
       "publication_status": "published",
       "enabled": true,
-      "sha256": "291dec726b4f51f967c8b6d44f27f71f0019bdf3f28b4ce8790e430674011227"
+      "sha256": "291dec726b4f51f967c8b6d44f27f71f0019bdf3f28b4ce8790e430674011227",
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-CATALOG-001",
@@ -310,7 +317,8 @@
       "final_human_authority": "Autorità umana competente per ciascun caso",
       "warnings": [
         "Risorsa editoriale: non è fonte primaria dei fatti dei singoli casi"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-CATEGORY-CL-001",
@@ -349,7 +357,8 @@
       "sha256": "596c812833b9e1b3338822022e542dfa0c60f32527a6f18dbf627e8c61b51c33",
       "warnings": [
         "Indice editoriale, non evidenza primaria"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-CATEGORY-EXT-001",
@@ -391,7 +400,8 @@
       "sha256": "596c812833b9e1b3338822022e542dfa0c60f32527a6f18dbf627e8c61b51c33",
       "warnings": [
         "Le organizzazioni elencate non sono presentate come clienti, partner o utilizzatori QEN"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-COSTE360-001",
@@ -427,8 +437,8 @@
         "certify_external_platform",
         "claim_independent_validation"
       ],
-      "publication_status": "published",
-      "enabled": true,
+      "publication_status": "withdrawn",
+      "enabled": false,
       "sha256": "ecac42c62893b3b3e40ddcfc849d505b6d169d14991e7ba2f7d4f2ecda785b02",
       "document_type": "case_study",
       "primary_case_type": "B",
@@ -454,7 +464,9 @@
       "final_human_authority": "Responsabile umano del programma e del processo decisionale",
       "warnings": [
         "Non costituisce certificazione indipendente"
-      ]
+      ],
+      "lifecycle_status": "ARCHIVED_INTERNAL",
+      "lifecycle_updated_at": "2026-11-29T08:39:20.432195+00:00"
     },
     {
       "source_id": "CASE-HVA-001",
@@ -517,7 +529,8 @@
       "final_human_authority": "Organizzazione che adotta e governa il processo AI",
       "warnings": [
         "Nessuna relazione con l'organizzazione osservata"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-EGEA-QEN-001",
@@ -581,7 +594,8 @@
       "warnings": [
         "Non dichiara superiorità assoluta",
         "Non modifica criteri o pesi QEN"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-AGCM-001",
@@ -646,7 +660,8 @@
       "final_human_authority": "AGCM, giudice o amministrazione competente secondo il procedimento",
       "warnings": [
         "Non è una sentenza né un parere legale"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-COASTAL-001",
@@ -711,7 +726,8 @@
       "final_human_authority": "Ente concedente e responsabile umano del procedimento",
       "warnings": [
         "Non risulta adottata o approvata da un ente"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-LEEDS-001",
@@ -777,7 +793,8 @@
       "final_human_authority": "Officer e autorità competente di Leeds City Council",
       "warnings": [
         "Nessuna relazione con Leeds City Council o Xylo AI Ltd"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "GOVUK-ATRS-LEEDS-XYLO-001",
@@ -816,7 +833,8 @@
       "sha256": "8fd073e252bf3f37115ae01adaf3c3b4b296a8f7c45a04efbf44916895da5e85",
       "warnings": [
         "Dichiarazioni organizzative in un record ufficiale; implementazione non verificata indipendentemente"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CASE-ITUTOR-001",
@@ -884,7 +902,8 @@
       "warnings": [
         "Ricostruzione storica",
         "Nessuna relazione con iTutorGroup"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "EEOC-ITUTOR-2022",
@@ -923,7 +942,8 @@
       "sha256": "39fb8bec516787a8c7bbca858a378b052208e53d5f2b56cbd281a95bd7358b90",
       "warnings": [
         "La comunicazione contiene allegazioni, non un accertamento tecnico completo"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "EEOC-ITUTOR-2023",
@@ -962,7 +982,8 @@
       "sha256": "39fb8bec516787a8c7bbca858a378b052208e53d5f2b56cbd281a95bd7358b90",
       "warnings": [
         "Accordo distinto da ammissione; attuazione delle misure non verificata"
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "CS-008",
@@ -1004,14 +1025,15 @@
       "warnings": [
         "Cognitive Logic service specification; informational use only.",
         "Does not replace legal, regulatory or professional advice."
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "RESEARCH-IWEVM-001",
       "title": "International Watch Evidence Verification Methodology",
       "version": "1.0",
       "source_path": "qen-sovereign/knowledge-sources/RESEARCH-IWEVM-001.md",
-      "canonical_url": "https://cognitivelogic.it/research/international-watch-evidence-verification-methodology/",
+      "canonical_url": "https://doi.org/10.5281/zenodo.22850822",
       "category": "risorsa editoriale",
       "authority": "Roberto Malini / Cognitive Logic",
       "date": "2026-09-19",
@@ -1051,7 +1073,10 @@
       "warnings": [
         "Methodology supports evidence governance and accountable decision-making.",
         "Does not constitute legal advice, statutory certification, accredited audit or peer review."
-      ]
+      ],
+      "previous_canonical_url": "https://cognitivelogic.it/research/international-watch-evidence-verification-methodology/",
+      "lifecycle_status": "UNDER_REVIEW",
+      "lifecycle_updated_at": "2026-11-29T08:39:20.432195+00:00"
     },
     {
       "source_id": "RESEARCH-AIGOV-001",
@@ -1097,7 +1122,8 @@
       "warnings": [
         "Cognitive Logic research and architectural perspective.",
         "Does not constitute legal advice, regulatory certification, accredited audit or technical safety certification."
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "RESEARCH-OVERTOURISM-001",
@@ -1144,7 +1170,8 @@
       "warnings": [
         "The claim linking AI recommendation to physical overtourism is only partially verified.",
         "No general causal relationship between AI recommendations and physical overtourism is established."
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "RESEARCH-AIREADINESS-001",
@@ -1194,7 +1221,8 @@
         "Cognitive Logic country archetypes are analytical interpretations, not official EU classifications.",
         "No synthetic numerical governance or AI-readiness score is assigned.",
         "Values from different reference years should not be treated as directly comparable without context."
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     },
     {
       "source_id": "RESEARCH-CEE-ACCOUNTABILITY-001",
@@ -1239,7 +1267,8 @@
       "warnings": [
         "Cognitive Logic research proposition based on public CEE AI adoption and policy sources.",
         "Evidence governance does not by itself establish legal compliance, safety or successful AI deployment."
-      ]
+      ],
+      "lifecycle_status": "ACTIVE"
     }
   ]
 }

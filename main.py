@@ -237,6 +237,50 @@ _EPISTEMIC_DOCUMENTARY_TERMS = (
 )
 
 
+def _withdrawn_source_response(query: str):
+    normalized = normalize_text(query)
+
+    withdrawn = any(
+        re.search(
+            rf"(?<![a-z0-9]){re.escape(reference)}(?![a-z0-9])",
+            normalized,
+        )
+        for reference in ("coste360", "ea 009")
+    )
+
+    if not withdrawn:
+        return None
+
+    if any(intent in normalized for intent in _ASSESSMENT_INTENTS):
+        return None
+
+    return {
+        "interaction_mode": "documentary",
+        "title": "Fonte pubblica ritirata",
+        "summary": (
+            "La documentazione richiesta non è disponibile "
+            "nel corpus pubblico governato."
+        ),
+        "explanation": (
+            "Il documento è stato escluso dal recupero pubblico. "
+            "Non vengono formulate conclusioni sostitutive."
+        ),
+        "limitations": (
+            "Nessuna valutazione di rischio o certificazione "
+            "può essere dedotta dalla disponibilità della fonte."
+        ),
+        "source_limitations": [],
+        "evidence_classes": [],
+        "human_decision_authority": "Autorità umana competente.",
+        "sources": [],
+        "uncertainty": "Fonte pubblica ritirata.",
+        "confidence": "low",
+        "retrieval_status": "source_withdrawn",
+        "knowledge_version": knowledge_version(),
+        "response_mode": "sovereign",
+    }
+
+
 def _documentary_intent(query: str, retrieval: dict) -> bool:
     """Classify only explicit source questions with a relevant governed result."""
     sources = retrieval.get("sources") or []
@@ -766,6 +810,10 @@ def copilot_analyze():
     force_reanalyze = data.get("force", False)
 
     retrieval_query = " ".join((descrizione, str(data.get("question", "")))).strip()
+    withdrawn = _withdrawn_source_response(retrieval_query)
+    if withdrawn is not None:
+        return jsonify(withdrawn), 200
+
     cache_context = _copilot_cache_context(retrieval_query)
     existing = check_duplicate(entity_name, cache_context)
     if existing and not force_reanalyze:
