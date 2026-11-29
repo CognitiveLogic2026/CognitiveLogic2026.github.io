@@ -25,6 +25,33 @@ do
     fi
 done < "$RETIRED"
 
+
+# Migrated editorial content must never be redeployed.
+MIGRATED="ops/migrated-public-files.txt"
+
+[ -f "$MIGRATED" ] || {
+    echo "ERROR: missing migration registry"
+    exit 1
+}
+
+while IFS= read -r rel
+do
+    [[ "$rel" =~ ^(brief/([a-z0-9-]+/)*index\.html|international-watch/([a-z0-9-]+/)*index\.html|resources/documents/(bolkestein-egea-benchmark|concessioni-balneari-criteri-agcm|osservatorio-bolkestein)/index\.html)$ ]] || {
+        echo "ERROR: invalid migrated path: $rel"
+        exit 1
+    }
+
+    if grep -Fxq -- "$rel" "$MANIFEST"; then
+        echo "ERROR: migrated file in deployment manifest: $rel"
+        exit 1
+    fi
+
+    if [ -e "$PUBLIC_ROOT/$rel" ] || [ -L "$PUBLIC_ROOT/$rel" ]; then
+        echo "ERROR: migrated file present in public root: $rel"
+        exit 1
+    fi
+done < "$MIGRATED"
+
 updated=0
 
 while IFS= read -r rel
